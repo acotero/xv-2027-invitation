@@ -1,65 +1,180 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots"
+          content="noindex, nofollow">
+
+    <meta name="theme-color"
+          content="#f8f1e9">
+
     <title>XV 2027 | Invitación Digital</title>
 
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #f8f1e9;
-            color: #705747;
-            font-family: Georgia, serif;
-            text-align: center;
-        }
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
 
-        .invitation {
-            padding: 40px 20px;
-        }
+    <!-- Application scripts -->
+    <script src="js/i18n.js" defer></script>
+    <script src="js/main.js" defer></script>
 
-        .xv {
-            font-size: 110px;
-            font-style: italic;
-            color: #b39472;
-        }
-
-        h1 {
-            font-size: 36px;
-            font-weight: normal;
-        }
-
-        .year {
-            font-size: 24px;
-            letter-spacing: 8px;
-        }
-
-        .status {
-            margin-top: 40px;
-            font-family: Arial, sans-serif;
-            font-size: 12px;
-            color: #777;
-        }
-    </style>
 </head>
 
 <body>
-    <main class="invitation">
-        <div>✧</div>
-        <div class="xv">XV</div>
-        <h1>Mis quince años</h1>
-        <p class="year">2027</p>
-        <p>Una noche inolvidable</p>
-        <p>Columbus, Indiana</p>
-        <div class="status">
-            Invitación digital en desarrollo<br>
-            Version 0.1
+
+    <!-- ==============================
+         INVITATION COVER
+         ============================== -->
+
+    <header class="cover">
+
+        <!-- Language selector -->
+
+        <nav class="language-selector"
+             aria-label="Idioma / Language">
+
+            <button type="button"
+                    class="language-button active"
+                    data-lang="es"
+                    aria-pressed="true">
+                ES
+            </button>
+
+            <button type="button"
+                    class="language-button"
+                    data-lang="en"
+                    aria-pressed="false">
+                EN
+            </button>
+
+        </nav>
+
+        <!-- Cover content -->
+
+        <div class="cover-content">
+
+            <div class="ornament"
+                 aria-hidden="true">
+                ✧
+            </div>
+
+            <p class="eyebrow"
+               data-i18n="coverIntro">
+                Estás invitado a mis
+            </p>
+
+            <div class="xv">XV</div>
+
+            <h1 data-i18n="coverTitle">
+                Mis quince años
+            </h1>
+
+            <p class="year">2027</p>
+
+            <p class="subtitle"
+               data-i18n="coverSubtitle">
+                Una noche inolvidable
+            </p>
+
+            <button type="button"
+                    id="open-invitation"
+                    class="primary-button"
+                    data-i18n="openInvitation"
+                    aria-controls="invitation-content"
+                    aria-expanded="false">
+
+                Abrir invitación
+
+            </button>
+
+            <p class="location">
+                Columbus · Indiana
+            </p>
+
         </div>
+
+    </header>
+
+    <!-- ==============================
+         INVITATION CONTENT
+         ============================== -->
+
+    <main id="invitation-content"
+          tabindex="-1"
+          hidden>
+
+        <!-- Guest welcome -->
+
+        <section class="section">
+
+            <div class="ornament"
+                 aria-hidden="true">
+                ❦
+            </div>
+
+            <p class="eyebrow"
+               data-i18n="guestIntro">
+                Invitación especial para
+            </p>
+
+            <h2 data-i18n="guestName">
+                Invitado de prueba
+            </h2>
+
+            <div class="guest-pass">
+
+                <span data-i18n="guestPass">
+                    1 pase reservado
+                </span>
+
+            </div>
+
+            <p data-i18n="welcomeMessage">
+                Me encantará compartir este día
+                tan especial contigo.
+            </p>
+
+        </section>
+
+        <!-- Closing section -->
+
+        <section class="section">
+
+            <div class="ornament"
+                 aria-hidden="true">
+                ✧
+            </div>
+
+            <h2 data-i18n="closingMessage">
+                ¡Te esperamos!
+            </h2>
+
+            <p class="eyebrow">
+                XV · 2027
+            </p>
+
+        </section>
+
+        <!-- Footer -->
+
+        <footer class="footer">
+
+            <p data-i18n="developmentStatus">
+                Invitación digital en desarrollo
+            </p>
+
+            <p>Version 0.2</p>
+
+        </footer>
+
     </main>
+
 </body>
+
 </html>
