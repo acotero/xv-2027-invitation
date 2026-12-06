@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
 
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+          content="width=device-width, initial-scale=1">
 
     <meta name="robots"
           content="noindex, nofollow">
@@ -17,45 +17,48 @@
 
     <title>XV 2027 | Invitación Digital</title>
 
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet"
+          href="css/styles.css">
 
-    <!-- Application scripts -->
     <script src="js/i18n.js" defer></script>
+    <script src="js/animations.js" defer></script>
     <script src="js/main.js" defer></script>
 
 </head>
 
 <body>
 
-    <!-- ==============================
-         INVITATION COVER
-         ============================== -->
+    <!-- =================================
+         XV-2027 Digital Invitation
+         Version 0.3
+         ================================= -->
 
-    <header class="cover">
 
-        <!-- Language selector -->
+    <!-- LANGUAGE SELECTOR -->
 
-        <nav class="language-selector"
-             aria-label="Idioma / Language">
+    <nav class="language-selector"
+         aria-label="Idioma / Language">
 
-            <button type="button"
-                    class="language-button active"
-                    data-lang="es"
-                    aria-pressed="true">
-                ES
-            </button>
+        <button type="button"
+                class="language-button active"
+                data-lang="es"
+                aria-pressed="true">
+            ES
+        </button>
 
-            <button type="button"
-                    class="language-button"
-                    data-lang="en"
-                    aria-pressed="false">
-                EN
-            </button>
+        <button type="button"
+                class="language-button"
+                data-lang="en"
+                aria-pressed="false">
+            EN
+        </button>
 
-        </nav>
+    </nav>
 
-        <!-- Cover content -->
+
+    <!-- 00. INVITATION COVER -->
+
+    <header class="cover" id="cover">
 
         <div class="cover-content">
 
@@ -85,12 +88,10 @@
             <button type="button"
                     id="open-invitation"
                     class="primary-button"
-                    data-i18n="openInvitation"
+                    aria-expanded="false"
                     aria-controls="invitation-content"
-                    aria-expanded="false">
-
+                    data-i18n="openInvitation">
                 Abrir invitación
-
             </button>
 
             <p class="location">
@@ -101,29 +102,29 @@
 
     </header>
 
-    <!-- ==============================
-         INVITATION CONTENT
-         ============================== -->
+
+    <!-- MAIN INVITATION CONTENT -->
 
     <main id="invitation-content"
           tabindex="-1"
           hidden>
 
-        <!-- Guest welcome -->
 
-        <section class="section">
+        <!-- 01. PERSONALIZED WELCOME -->
+
+        <section id="welcome"
+                 class="section animate-on-scroll">
 
             <div class="ornament"
-                 aria-hidden="true">
-                ❦
-            </div>
+                 aria-hidden="true">✧</div>
 
             <p class="eyebrow"
                data-i18n="guestIntro">
                 Invitación especial para
             </p>
 
-            <h2 data-i18n="guestName">
+            <h2 class="guest-name"
+                data-i18n="guestName">
                 Invitado de prueba
             </h2>
 
@@ -142,38 +143,749 @@
 
         </section>
 
-        <!-- Closing section -->
 
-        <section class="section">
+        <!-- 02. COUNTDOWN -->
+
+        <section id="countdown"
+                 class="section section-alt animate-on-scroll">
+
+            <div class="section-icon"
+                 aria-hidden="true">◷</div>
+
+            <h2 data-i18n="countdownTitle">
+                La cuenta regresiva
+            </h2>
+
+            <p data-i18n="countdownIntro">
+                Cada día falta menos
+            </p>
+
+            <div class="countdown">
+
+                <div class="countdown-item">
+                    <span id="countdown-days"
+                          class="countdown-value">—</span>
+                    <span class="countdown-label"
+                          data-i18n="days">Días</span>
+                </div>
+
+                <div class="countdown-item">
+                    <span id="countdown-hours"
+                          class="countdown-value">—</span>
+                    <span class="countdown-label"
+                          data-i18n="hours">Horas</span>
+                </div>
+
+                <div class="countdown-item">
+                    <span id="countdown-minutes"
+                          class="countdown-value">—</span>
+                    <span class="countdown-label"
+                          data-i18n="minutes">Minutos</span>
+                </div>
+
+                <div class="countdown-item">
+                    <span id="countdown-seconds"
+                          class="countdown-value">—</span>
+                    <span class="countdown-label"
+                          data-i18n="seconds">Segundos</span>
+                </div>
+
+            </div>
+
+            <p class="muted"
+               data-i18n="countdownPending">
+                La cuenta regresiva estará disponible
+                cuando se confirme la fecha.
+            </p>
+
+        </section>
+
+
+        <!-- 03. RELIGIOUS CEREMONY -->
+
+        <section id="ceremony"
+                 class="section animate-on-scroll">
+
+            <div class="section-icon"
+                 aria-hidden="true">✝</div>
+
+            <h2 data-i18n="ceremonyTitle">
+                Ceremonia religiosa
+            </h2>
+
+            <p data-i18n="ceremonyIntro">
+                Acompáñame a dar gracias
+                por estos quince años de vida.
+            </p>
+
+            <div class="info-card">
+
+                <h3 class="event-name"
+                    data-i18n="ceremonyVenue">
+                    Parroquia por confirmar
+                </h3>
+
+                <p data-i18n="pendingDate">
+                    Fecha por confirmar
+                </p>
+
+                <p class="event-time"
+                   data-i18n="pendingTime">
+                    Horario por confirmar
+                </p>
+
+                <p class="event-address"
+                   data-i18n="pendingLocation">
+                    Ubicación por confirmar
+                </p>
+
+                <button type="button"
+                        id="ceremony-map"
+                        class="secondary-button"
+                        data-i18n="viewMap"
+                        disabled>
+                    Ver ubicación
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- 04. RECEPTION -->
+
+        <section id="reception"
+                 class="section section-alt animate-on-scroll">
+
+            <div class="section-icon"
+                 aria-hidden="true">✧</div>
+
+            <h2 data-i18n="receptionTitle">
+                Recepción
+            </h2>
+
+            <p data-i18n="receptionIntro">
+                Celebremos juntos una noche inolvidable.
+            </p>
+
+            <div class="info-card">
+
+                <h3 class="event-name"
+                    data-i18n="receptionVenue">
+                    Salón por confirmar
+                </h3>
+
+                <p data-i18n="pendingDate">
+                    Fecha por confirmar
+                </p>
+
+                <p class="event-time"
+                   data-i18n="pendingTime">
+                    Horario por confirmar
+                </p>
+
+                <p class="event-address"
+                   data-i18n="pendingLocation">
+                    Ubicación por confirmar
+                </p>
+
+                <button type="button"
+                        id="reception-map"
+                        class="secondary-button"
+                        data-i18n="viewMap"
+                        disabled>
+                    Ver ubicación
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- 05. SAVE THE DATE -->
+
+        <section id="calendar"
+                 class="section animate-on-scroll">
+
+            <div class="section-icon"
+                 aria-hidden="true">▦</div>
+
+            <h2 data-i18n="calendarTitle">
+                Reserva la fecha
+            </h2>
+
+            <p data-i18n="calendarIntro">
+                Agrega este día especial a tu calendario.
+            </p>
+
+            <button type="button"
+                    id="add-calendar"
+                    class="primary-button"
+                    data-i18n="addCalendar"
+                    disabled>
+                Agregar al calendario
+            </button>
+
+            <p class="muted"
+               data-i18n="calendarPending">
+                Disponible cuando se confirme
+                la fecha del evento.
+            </p>
+
+        </section>
+
+
+        <!-- 06. EVENT SCHEDULE -->
+
+        <section id="schedule"
+                 class="section section-alt animate-on-scroll">
+
+            <div class="section-icon"
+                 aria-hidden="true">◷</div>
+
+            <h2 data-i18n="scheduleTitle">
+                Programa del evento
+            </h2>
+
+            <p data-i18n="scheduleIntro">
+                Estos son algunos de los momentos
+                que compartiremos.
+            </p>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <span class="timeline-time"
+                          data-i18n="pendingTime">
+                        Horario por confirmar
+                    </span>
+                    <h3 class="timeline-title"
+                        data-i18n="scheduleCeremony">
+                        Ceremonia religiosa
+                    </h3>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-time"
+                          data-i18n="pendingTime">
+                        Horario por confirmar
+                    </span>
+                    <h3 class="timeline-title"
+                        data-i18n="scheduleWelcome">
+                        Recepción de invitados
+                    </h3>
+                </div>
+
+                <div class="timeline-item">
+                    <h3 class="timeline-title"
+                        data-i18n="scheduleEntrance">
+                        Entrada de la quinceañera
+                    </h3>
+                </div>
+
+                <div class="timeline-item">
+                    <h3 class="timeline-title"
+                        data-i18n="scheduleFamily">
+                        Presentación familiar
+                    </h3>
+                </div>
+
+                <div class="timeline-item">
+                    <h3 class="timeline-title"
+                        data-i18n="scheduleFatherDance">
+                        Vals con mi papá
+                    </h3>
+                </div>
+
+                <div class="timeline-item">
+                    <h3 class="timeline-title"
+                        data-i18n="scheduleTraditionalWaltz">
+                        Vals tradicional
+                    </h3>
+                </div>
+
+                <div class="timeline-item">
+                    <h3 class="timeline-title"
+                        data-i18n="scheduleDinner">
+                        Cena
+                    </h3>
+                </div>
+
+                <div class="timeline-item">
+                    <h3 class="timeline-title"
+                        data-i18n="scheduleSurpriseDance">
+                        Baile sorpresa
+                    </h3>
+                </div>
+
+                <div class="timeline-item">
+                    <h3 class="timeline-title"
+                        data-i18n="scheduleSpeech">
+                        Palabras de la quinceañera
+                    </h3>
+                </div>
+
+                <div class="timeline-item">
+                    <h3 class="timeline-title"
+                        data-i18n="scheduleCake">
+                        Corte del pastel
+                    </h3>
+                </div>
+
+                <div class="timeline-item">
+                    <h3 class="timeline-title"
+                        data-i18n="scheduleParty">
+                        Fiesta y baile
+                    </h3>
+                </div>
+
+                <div class="timeline-item">
+                    <h3 class="timeline-title"
+                        data-i18n="scheduleClosing">
+                        Despedida
+                    </h3>
+                </div>
+
+            </div>
+
+            <p class="muted"
+               data-i18n="schedulePending">
+                Programa preliminar.
+                Horarios y orden por confirmar.
+            </p>
+
+        </section>
+
+
+        <!-- 07. DRESS CODE -->
+
+        <section id="dress-code"
+                 class="section animate-on-scroll">
+
+            <div class="section-icon"
+                 aria-hidden="true">◇</div>
+
+            <h2 data-i18n="dressCodeTitle">
+                Código de vestimenta
+            </h2>
+
+            <p data-i18n="dressCodeIntro">
+                Queremos que disfrutes esta
+                celebración con nosotros.
+            </p>
+
+            <div class="dress-code">
+
+                <p class="dress-code-title"
+                   data-i18n="dressCodeStyle">
+                    Por definir
+                </p>
+
+                <p class="muted"
+                   data-i18n="dressCodePending">
+                    Compartiremos más detalles
+                    próximamente.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 08. PHOTO GALLERY -->
+
+        <section id="gallery"
+                 class="section section-alt animate-on-scroll">
+
+            <div class="section-icon"
+                 aria-hidden="true">▧</div>
+
+            <h2 data-i18n="galleryTitle">
+                Mis recuerdos
+            </h2>
+
+            <p data-i18n="galleryIntro">
+                Quince años llenos de momentos especiales.
+            </p>
+
+            <div class="gallery">
+
+                <div class="gallery-item">
+                    <div class="photo-placeholder"
+                         aria-hidden="true">✧</div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="photo-placeholder"
+                         aria-hidden="true">✧</div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="photo-placeholder"
+                         aria-hidden="true">✧</div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="photo-placeholder"
+                         aria-hidden="true">✧</div>
+                </div>
+
+            </div>
+
+            <p class="muted"
+               data-i18n="galleryPending">
+                Galería de fotografías próximamente.
+            </p>
+
+        </section>
+
+
+        <!-- 09. INFORMATION FOR PARENTS -->
+
+        <section id="parents"
+                 class="section animate-on-scroll">
+
+            <div class="section-icon"
+                 aria-hidden="true">♡</div>
+
+            <h2 data-i18n="parentsTitle">
+                Información para padres
+            </h2>
+
+            <p data-i18n="parentsIntro">
+                La seguridad y el bienestar de nuestros
+                invitados son importantes para nosotros.
+            </p>
+
+            <div class="parent-info">
+
+                <h3 data-i18n="parentsArrivalTitle">
+                    Llegada de invitados
+                </h3>
+
+                <p data-i18n="parentsArrivalText">
+                    Las instrucciones de llegada se
+                    comunicarán antes del evento.
+                </p>
+
+                <hr>
+
+                <h3 data-i18n="parentsSupervisionTitle">
+                    Supervisión
+                </h3>
+
+                <p data-i18n="parentsSupervisionText">
+                    La información sobre la supervisión
+                    de menores estará disponible
+                    próximamente.
+                </p>
+
+                <hr>
+
+                <h3 data-i18n="parentsPickupTitle">
+                    Recogida de invitados
+                </h3>
+
+                <p data-i18n="parentsPickupText">
+                    El horario y las instrucciones de
+                    recogida se confirmarán antes
+                    del evento.
+                </p>
+
+                <hr>
+
+                <h3 data-i18n="parentsContactTitle">
+                    Contacto
+                </h3>
+
+                <p data-i18n="parentsContactText">
+                    La información de contacto de los
+                    responsables se proporcionará
+                    antes del evento.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 10. RSVP -->
+
+        <section id="rsvp"
+                 class="section section-alt animate-on-scroll">
+
+            <div class="section-icon"
+                 aria-hidden="true">✓</div>
+
+            <h2 data-i18n="rsvpTitle">
+                Confirma tu asistencia
+            </h2>
+
+            <p data-i18n="rsvpIntro">
+                Tu presencia hará que este día
+                sea aún más especial.
+            </p>
+
+            <p class="muted"
+               data-i18n="rsvpDeadline">
+                Fecha límite por confirmar
+            </p>
+
+            <form id="rsvp-form"
+                  class="rsvp-form">
+
+                <div class="form-group">
+
+                    <label class="form-label"
+                           for="attendance"
+                           data-i18n="rsvpAttendance">
+                        ¿Podrás acompañarme?
+                    </label>
+
+                    <select id="attendance"
+                            class="form-control"
+                            required>
+
+                        <option value=""
+                                data-i18n="rsvpSelect">
+                            Selecciona una opción
+                        </option>
+
+                        <option value="yes"
+                                data-i18n="rsvpYes">
+                            Sí, asistiré
+                        </option>
+
+                        <option value="no"
+                                data-i18n="rsvpNo">
+                            No podré asistir
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label class="form-label"
+                           for="guest-count"
+                           data-i18n="rsvpGuests">
+                        Número de asistentes
+                    </label>
+
+                    <select id="guest-count"
+                            class="form-control">
+
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+
+                    </select>
+
+                    <span class="form-help">
+
+                        <span data-i18n="rsvpAuthorized">
+                            Pases autorizados
+                        </span>: 1
+
+                    </span>
+
+                </div>
+
+                <button type="submit"
+                        class="primary-button full-width"
+                        data-i18n="rsvpSubmit">
+                    Enviar confirmación
+                </button>
+
+                <p class="muted"
+                   data-i18n="rsvpDemo">
+                    Formulario de demostración.
+                    No se guardarán datos.
+                </p>
+
+                <p id="rsvp-status"
+                   class="form-status"
+                   role="status"
+                   hidden>
+                </p>
+
+            </form>
+
+        </section>
+
+
+        <!-- 11. GUEST MESSAGES -->
+
+        <section id="messages"
+                 class="section animate-on-scroll">
+
+            <div class="section-icon"
+                 aria-hidden="true">♡</div>
+
+            <h2 data-i18n="messageTitle">
+                Un mensaje para mí
+            </h2>
+
+            <p data-i18n="messageIntro">
+                Me encantaría recibir tus buenos deseos.
+            </p>
+
+            <form id="message-form"
+                  class="rsvp-form">
+
+                <div class="form-group">
+
+                    <label class="form-label"
+                           for="guest-message"
+                           data-i18n="messageLabel">
+                        Mensaje para la quinceañera
+                    </label>
+
+                    <textarea id="guest-message"
+                              class="form-control"
+                              rows="5"
+                              maxlength="500"
+                              data-i18n-placeholder="messagePlaceholder"
+                              placeholder="Escribe aquí tu mensaje..."
+                              required></textarea>
+
+                </div>
+
+                <button type="submit"
+                        class="primary-button full-width"
+                        data-i18n="messageSubmit">
+                    Enviar mensaje
+                </button>
+
+                <p class="muted"
+                   data-i18n="messagePending">
+                    El envío de mensajes estará
+                    disponible próximamente.
+                </p>
+
+                <p id="message-status"
+                   class="form-status"
+                   role="status"
+                   hidden>
+                </p>
+
+            </form>
+
+        </section>
+
+
+        <!-- 12. DIGITAL ACCESS PASS -->
+
+        <section id="digital-pass"
+                 class="section section-alt animate-on-scroll">
+
+            <div class="section-icon"
+                 aria-hidden="true">▦</div>
+
+            <h2 data-i18n="digitalPassTitle">
+                Pase digital
+            </h2>
+
+            <p data-i18n="digitalPassIntro">
+                Tu pase personal de acceso al evento.
+            </p>
+
+            <div class="digital-pass">
+
+                <div class="pass-title">
+                    XV 2027
+                </div>
+
+                <p class="eyebrow"
+                   data-i18n="digitalPassGuest">
+                    Invitado
+                </p>
+
+                <h3 data-i18n="guestName">
+                    Invitado de prueba
+                </h3>
+
+                <p data-i18n="guestPass">
+                    1 pase reservado
+                </p>
+
+                <div class="qr-container">
+
+                    <div class="qr-placeholder">
+
+                        <div aria-hidden="true"
+                             style="font-size:48px">
+                            ▦
+                        </div>
+
+                        <span data-i18n="qrPlaceholder">
+                            Código QR pendiente
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <p class="muted"
+                   data-i18n="digitalPassStatus">
+                    Pendiente de confirmación
+                </p>
+
+            </div>
+
+            <p class="muted"
+               data-i18n="qrPending">
+                Tu código QR estará disponible
+                después de confirmar tu asistencia.
+            </p>
+
+        </section>
+
+
+        <!-- 13. CLOSING -->
+
+        <section id="closing"
+                 class="section animate-on-scroll">
 
             <div class="ornament"
-                 aria-hidden="true">
-                ✧
-            </div>
+                 aria-hidden="true">✧</div>
+
+            <div class="xv">XV</div>
 
             <h2 data-i18n="closingMessage">
                 ¡Te esperamos!
             </h2>
 
-            <p class="eyebrow">
-                XV · 2027
+            <p data-i18n="thankYou">
+                Gracias por formar parte de
+                este momento tan especial.
             </p>
+
+            <p class="year">2027</p>
 
         </section>
 
-        <!-- Footer -->
+
+        <!-- FOOTER -->
 
         <footer class="footer">
+
+            <p>XV · 2027</p>
 
             <p data-i18n="developmentStatus">
                 Invitación digital en desarrollo
             </p>
 
-            <p>Version 0.2</p>
+            <p>Version 0.3</p>
 
         </footer>
 
     </main>
+
+    <noscript>
+        Para abrir la invitación, habilita JavaScript.
+        Please enable JavaScript to open the invitation.
+    </noscript>
 
 </body>
 
