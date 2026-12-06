@@ -1,20 +1,33 @@
 
 /* =====================================
    XV-2027 Digital Invitation
-   Version 0.2
+   Version 0.3
    Global Styles
    ===================================== */
 
+/* 01. Design system */
+
 :root {
     --background: #f8f1e9;
+    --surface: #fffaf5;
     --primary: #927454;
     --secondary: #b39472;
     --text: #705747;
+    --muted: #806e60;
     --white: #ffffff;
     --border: #d9cabb;
+    --success: #39734f;
+    --error: #a94442;
+
     --font-main: Georgia, serif;
     --font-ui: Arial, sans-serif;
+
+    --radius: 8px;
+    --content-width: 700px;
+    --shadow: 0 8px 24px rgba(112, 87, 71, 0.08);
 }
+
+/* 02. Global styles */
 
 * {
     box-sizing: border-box;
@@ -22,6 +35,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 85px;
 }
 
 body {
@@ -36,23 +50,82 @@ body {
     display: none !important;
 }
 
-/* Language selector */
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 48px);
+    font-weight: normal;
+    margin: 20px 0;
+}
+
+h2 {
+    font-size: clamp(26px, 6vw, 34px);
+    font-weight: normal;
+    margin: 15px 0 25px;
+}
+
+h3 {
+    font-size: 21px;
+    font-weight: normal;
+}
+
+p {
+    line-height: 1.7;
+}
+
+.muted {
+    color: var(--muted);
+    font-family: var(--font-ui);
+    font-size: 13px !important;
+}
+
+.eyebrow {
+    font-family: var(--font-ui);
+    font-size: 11px !important;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.ornament {
+    font-size: 32px;
+    color: var(--secondary);
+    margin-bottom: 12px;
+}
+
+/* 03. Language selector */
 
 .language-selector {
-    position: absolute;
-    top: 20px;
-    right: 20px;
+    position: fixed;
+    top: 16px;
+    right: 16px;
     display: flex;
     gap: 8px;
-    z-index: 10;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--background);
+    box-shadow: var(--shadow);
+    z-index: 100;
 }
 
 .language-button {
+    min-width: 44px;
+    min-height: 44px;
     padding: 8px 14px;
     border: 1px solid var(--primary);
     border-radius: 5px;
     background: transparent;
-    color: var(--primary);
+    color: var(--text);
     font-family: var(--font-ui);
     cursor: pointer;
 }
@@ -62,7 +135,7 @@ body {
     color: var(--white);
 }
 
-/* Invitation cover */
+/* 04. Invitation cover */
 
 .cover {
     position: relative;
@@ -72,7 +145,8 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 80px 24px 40px;
+    padding: 100px 24px 40px;
+
     background: radial-gradient(
         ellipse at top,
         #e8d9c8,
@@ -86,34 +160,11 @@ body {
     animation: fade-in 1.5s ease-out;
 }
 
-.ornament {
-    font-size: 30px;
-    color: var(--secondary);
-}
-
-.eyebrow {
-    font-family: var(--font-ui);
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
-
 .xv {
     font-size: clamp(90px, 25vw, 150px);
     font-style: italic;
     line-height: 1.2;
     color: var(--secondary);
-}
-
-h1 {
-    font-size: clamp(30px, 7vw, 48px);
-    font-weight: normal;
-    margin: 20px 0;
-}
-
-h2 {
-    font-size: 30px;
-    font-weight: normal;
 }
 
 .year {
@@ -134,37 +185,65 @@ h2 {
     text-transform: uppercase;
 }
 
-/* Buttons */
+/* 05. Buttons */
 
-.primary-button {
-    display: inline-block;
-    padding: 14px 30px;
-    margin-top: 20px;
+.primary-button,
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 14px 26px;
+    margin-top: 16px;
     border: 1px solid var(--primary);
     border-radius: 5px;
-    background: var(--primary);
-    color: var(--white);
     font-family: var(--font-ui);
     font-size: 14px;
+    text-decoration: none;
     cursor: pointer;
     transition: opacity 0.3s ease;
 }
 
-.primary-button:hover {
+.primary-button {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.secondary-button {
+    background: transparent;
+    color: var(--text);
+}
+
+.primary-button:hover,
+.secondary-button:hover {
     opacity: 0.85;
 }
 
-button:focus-visible {
-    outline: 3px solid var(--text);
-    outline-offset: 4px;
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
-/* Invitation sections */
+.full-width {
+    width: 100%;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+/* 06. Invitation sections */
 
 .section {
-    max-width: 700px;
+    width: 100%;
+    max-width: var(--content-width);
     margin: auto;
-    padding: 60px 24px;
+    padding: 65px 24px;
     border-bottom: 1px solid var(--border);
 }
 
@@ -173,20 +252,338 @@ button:focus-visible {
     line-height: 1.7;
 }
 
+.section-alt {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.info-card {
+    padding: 24px 18px;
+    margin: 20px 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.section-icon {
+    display: block;
+    font-size: 36px;
+    color: var(--secondary);
+    margin-bottom: 16px;
+}
+
+/* 07. Guest personalization */
+
 .guest-pass {
     display: inline-block;
     padding: 15px 30px;
     border: 1px solid var(--secondary);
     border-radius: 5px;
+    background: var(--surface);
 }
 
-.footer {
-    padding: 30px 20px;
+.guest-name {
+    overflow-wrap: anywhere;
+}
+
+/* 08. Countdown */
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 30px auto;
+    max-width: 480px;
+}
+
+.countdown-item {
+    padding: 18px 4px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.countdown-value {
+    display: block;
+    font-size: clamp(24px, 7vw, 40px);
+    font-variant-numeric: tabular-nums;
+    color: var(--primary);
+}
+
+.countdown-label {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+/* 09. Ceremony and reception */
+
+.event-details {
+    margin: 20px 0;
+}
+
+.event-name {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.event-address {
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.event-time {
+    font-size: 22px;
+    color: var(--primary);
+    margin: 15px 0;
+}
+
+/* 10. Event schedule */
+
+.timeline {
+    position: relative;
+    max-width: 450px;
+    margin: 30px auto;
+    padding-left: 32px;
+    text-align: left;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 12px;
+    bottom: 12px;
+    width: 1px;
+    background: var(--secondary);
+}
+
+.timeline-item {
+    position: relative;
+    padding: 12px 0 28px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 18px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--secondary);
+    border: 2px solid var(--background);
+}
+
+.timeline-time {
+    display: block;
     font-family: var(--font-ui);
     font-size: 12px;
+    color: var(--muted);
 }
 
-/* Animations */
+.timeline-title {
+    font-size: 21px;
+    margin: 6px 0;
+}
+
+.timeline-description {
+    font-size: 14px !important;
+    margin: 5px 0;
+}
+
+/* 11. Dress code */
+
+.dress-code {
+    padding: 24px;
+    margin: 20px auto;
+    max-width: 400px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.dress-code-title {
+    font-size: 25px;
+    color: var(--primary);
+}
+
+/* 12. Photo gallery */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.gallery-item {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #e8d9c8;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 40px;
+    color: var(--secondary);
+}
+
+/* 13. Information for parents */
+
+.parent-info {
+    text-align: left;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.parent-info h3 {
+    margin-top: 0;
+}
+
+.parent-info p {
+    font-size: 15px;
+}
+
+.parent-info ul {
+    padding-left: 20px;
+    line-height: 1.8;
+}
+
+/* 14. RSVP form */
+
+.rsvp-form {
+    max-width: 450px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-control {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 16px;
+}
+
+.form-control:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-help {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.form-status {
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: var(--radius);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    text-align: center;
+}
+
+.form-status.success {
+    color: var(--success);
+    background: #e7f1e9;
+}
+
+.form-status.error {
+    color: var(--error);
+    background: #f8e7e7;
+}
+
+/* 15. Digital access pass */
+
+.digital-pass {
+    max-width: 340px;
+    margin: 25px auto;
+    padding: 30px 20px;
+    border: 1px solid var(--secondary);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.pass-title {
+    font-size: 36px;
+    font-style: italic;
+    color: var(--secondary);
+}
+
+.qr-container {
+    display: grid;
+    place-items: center;
+    width: 200px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    margin: 25px auto;
+    padding: 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.qr-placeholder {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* 16. Footer */
+
+.footer {
+    padding: 35px 20px;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* 17. Animations */
 
 .reveal {
     animation: fade-in 1s ease-out;
@@ -204,15 +601,80 @@ button:focus-visible {
     }
 }
 
-/* Accessibility */
+/* Scroll animations are enabled by JavaScript */
+
+.animations-enabled .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.animations-enabled .animate-on-scroll.is-visible,
+.animations-enabled .animate-on-scroll:focus-within {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 18. Accessibility */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 4px;
+}
 
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
         animation: none !important;
         transition: none !important;
+    }
+
+    .animations-enabled .animate-on-scroll {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* 19. Responsive design */
+
+@media (max-width: 360px) {
+    .section {
+        padding: 50px 16px;
+    }
+
+    .countdown {
+        gap: 4px;
+    }
+
+    .countdown-label {
+        font-size: 10px;
+    }
+
+    .language-selector {
+        top: 10px;
+        right: 10px;
+    }
+}
+
+@media (min-width: 768px) {
+    .section {
+        padding: 80px 40px;
+    }
+
+    .gallery {
+        gap: 20px;
+    }
+
+    .language-selector {
+        top: 24px;
+        right: 24px;
     }
 }
