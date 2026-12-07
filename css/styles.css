@@ -607,8 +607,8 @@ textarea.form-control {
     opacity: 0;
     transform: translateY(24px);
     transition:
-        opacity 0.8s ease,
-        transform 0.8s ease;
+        opacity 1.5s ease,
+        transform 1.5s ease;
 }
 
 .animations-enabled .animate-on-scroll.is-visible,
