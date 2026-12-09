@@ -678,3 +678,43 @@ a:focus-visible {
         right: 24px;
     }
 }
+
+/* Event Countdown v0.7 */
+
+.event-countdown {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 24px auto;
+    text-align: center;
+    color: #73583e;
+}
+
+.countdown-item {
+    flex: 1;
+    min-width: 0;
+    max-width: 110px;
+    padding: 16px 6px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(150, 121, 88, 0.25);
+    border-radius: 8px;
+}
+
+.countdown-value {
+    display: block;
+    font-size: clamp(24px, 6vw, 42px);
+    font-variant-numeric: tabular-nums;
+    color: #967958;
+}
+
+.countdown-label {
+    display: block;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+@media (max-width: 480px) {
+    .event-countdown {
+        gap: 6px;
+    }
+}
