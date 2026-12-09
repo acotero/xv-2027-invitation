@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>XV-2027 Personalization Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 650px;
+            margin: auto;
+            padding: 24px;
+            background: #f8f1e9;
+            color: #49382f;
+        }
+        button {
+            padding: 12px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        section, pre {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+        }
+        pre {
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Personalization Test v0.5</h1>
+
+    <button id="run">Run Tests</button>
+
+    <section>
+        <h2 class="guest-name"></h2>
+        <div class="guest-pass"><span></span></div>
+    </section>
+
+    <pre id="summary">Ready</pre>
+
+    <script src="js/api.js"></script>
+    <script src="js/personalization.js"></script>
+
+    <script>
+        document.getElementById("run").onclick = async () => {
+
+            const button = document.getElementById("run");
+            const summary = document.getElementById("summary");
+            const originalUrl = location.href;
+            const results = [];
+
+            button.disabled = true;
+            summary.textContent = "Running tests...";
+
+            async function test(name, callback) {
+                try {
+                    if (await callback() !== true) {
+                        throw new Error("Assertion failed");
+                    }
+                    results.push({name, status: "PASS"});
+                } catch {
+                    results.push({name, status: "FAIL"});
+                }
+            }
+
+            async function load(token) {
+                history.replaceState(
+                    null, "",
+                    location.pathname + "#token=" + token
+                );
+                return InvitationPersonalization.load();
+            }
+
+            try {
+
+                await test("Individual invitation", async () => {
+                    const result = await load("1".repeat(64));
+                    const data = InvitationPersonalization.getData();
+
+                    return result.success &&
+                        data.displayName === "Emma Demo" &&
+                        data.authorizedPasses === 1 &&
+                        data.preferredLanguage === "en";
+                });
+
+                await test("English singular", () => {
+                    return InvitationPersonalization.render("en") &&
+                        document.querySelector(".guest-pass span")
+                            .textContent === "1 reserved seat";
+                });
+
+                await test("Family invitation", async () => {
+                    const result = await load("2".repeat(64));
+                    const data = InvitationPersonalization.getData();
+
+                    return result.success &&
+                        data.displayName === "Familia Demo" &&
+                        data.authorizedPasses === 3 &&
+                        data.preferredLanguage === "es";
+                });
+
+                await test("Spanish plural", () => {
+                    return InvitationPersonalization.render("es") &&
+                        document.querySelector(".guest-name")
+                            .textContent === "Familia Demo" &&
+                        document.querySelector(".guest-pass span")
+                            .textContent === "3 pases reservados";
+                });
+
+                await test("English plural", () => {
+                    return InvitationPersonalization.render("en") &&
+                        document.querySelector(".guest-pass span")
+                            .textContent === "3 reserved seats";
+                });
+
+                await test("Cancelled invitation", async () => {
+                    const result = await load("4".repeat(64));
+
+                    return !result.success &&
+                        result.code === "ACCESS_DENIED" &&
+                        InvitationPersonalization.getData() === null;
+                });
+
+                await test("Unknown token", async () => {
+                    const result = await load("5".repeat(64));
+
+                    return !result.success &&
+                        result.code === "ACCESS_DENIED";
+                });
+
+                await test("Missing token", async () => {
+                    history.replaceState(null, "", location.pathname);
+
+                    const result =
+                        await InvitationPersonalization.load();
+
+                    return !result.success &&
+                        result.code === "INVALID_TOKEN";
+                });
+
+            } finally {
+
+                history.replaceState(null, "", originalUrl);
+
+                document.querySelector(".guest-name")
+                    .textContent = "";
+
+                document.querySelector(".guest-pass span")
+                    .textContent = "";
+
+                const passed = results.filter(
+                    item => item.status === "PASS"
+                ).length;
+
+                summary.textContent = JSON.stringify({
+                    projectId: "XV-2027",
+                    version: "0.5",
+                    suite: "Guest Personalization",
+                    total: 8,
+                    passed,
+                    failed: results.length - passed,
+                    status: passed === 8 ? "PASS" : "FAIL",
+                    results
+                }, null, 2);
+
+                button.disabled = false;
+            }
+        };
+    </script>
+
+</body>
+</html>
