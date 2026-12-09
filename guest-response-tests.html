@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>XV-2027 Guest Response API Tests</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 750px;
+            margin: auto;
+            padding: 24px;
+            background: #f8f1e9;
+            color: #49382f;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        pre {
+            padding: 24px;
+            background: white;
+            border-radius: 12px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Guest Response API Tests v0.6</h1>
+
+<button id="run">Run Tests</button>
+
+<h2>Summary</h2>
+
+<pre id="summary">Ready to execute.</pre>
+
+<script src="js/api.js"></script>
+
+<script>
+document.getElementById("run").onclick = async () => {
+
+    const button = document.getElementById("run");
+    const summary = document.getElementById("summary");
+
+    const family = "2".repeat(64);
+    const individual = "1".repeat(64);
+    const cancelled = "4".repeat(64);
+    const unknown = "5".repeat(64);
+
+    const results = [];
+    const startedAt = performance.now();
+
+    button.disabled = true;
+
+    async function test(name, callback) {
+
+        try {
+
+            if (await callback() !== true) {
+                throw new Error("Unexpected response");
+            }
+
+            results.push({
+                name,
+                status: "PASS"
+            });
+
+        } catch (error) {
+
+            results.push({
+                name,
+                status: "FAIL",
+                error: error.message
+            });
+        }
+
+        summary.textContent =
+            JSON.stringify(results, null, 2);
+    }
+
+    function denied(response) {
+        if (
+            response.success !== false ||
+            response.error?.code !== "ACCESS_DENIED"
+        ) {
+            throw new Error(
+                response.error?.code || "Unexpected response"
+            );
+        }
+
+        return true;
+    }
+
+    try {
+
+        await test("Individual RSVP lookup", async () => {
+
+            const response =
+                await InvitationAPI.getRsvp(individual);
+
+            return response.success === true &&
+                response.data.submitted === false;
+        });
+
+        await test("Family RSVP lookup", async () => {
+
+            const response =
+                await InvitationAPI.getRsvp(family);
+
+            return response.success === true &&
+                response.data.submitted === false;
+        });
+
+        await test("Cancelled invitation rejected", async () => {
+
+            return denied(
+                await InvitationAPI.getRsvp(cancelled)
+            );
+        });
+
+        await test("Unknown invitation rejected", async () => {
+
+            return denied(
+                await InvitationAPI.getRsvp(unknown)
+            );
+        });
+
+        await test("RSVP writing disabled", async () => {
+
+            return denied(
+                await InvitationAPI.saveRsvp(
+                    family,
+                    "yes",
+                    ["TEST-G002"],
+                    "ES"
+                )
+            );
+        });
+
+        await test("Message writing disabled", async () => {
+
+            return denied(
+                await InvitationAPI.saveMessage(
+                    family,
+                    "Familia Demo",
+                    "Muchas felicidades.",
+                    "ES"
+                )
+            );
+        });
+
+        await test("Invalid token rejected", async () => {
+
+            return denied(
+                await InvitationAPI.getRsvp("invalid")
+            );
+        });
+
+        await test("Invitation API preserved", async () => {
+
+            const response =
+                await InvitationAPI.getInvitation(family);
+
+            return response.success === true &&
+                response.data.displayName === "Familia Demo" &&
+                response.data.authorizedPasses === 3;
+        });
+
+    } finally {
+
+        const passed = results.filter(
+            result => result.status === "PASS"
+        ).length;
+
+        summary.textContent = JSON.stringify({
+            projectId: "XV-2027",
+            version: "0.6",
+            suite: "Guest Response Frontend API",
+            total: 8,
+            executed: results.length,
+            passed,
+            failed: results.length - passed,
+            notExecuted: 8 - results.length,
+            successRate: passed / 8 * 100,
+            durationMs: Math.round(
+                performance.now() - startedAt
+            ),
+            status: passed === 8 ? "PASS" : "FAIL",
+            results
+        }, null, 2);
+
+        button.disabled = false;
+    }
+};
+</script>
+
+</body>
+</html>
