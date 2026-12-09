@@ -124,11 +124,46 @@ const InvitationAPI = (() => {
             ? token
             : null;
     }
+async function getRsvp(token) {
+    return request("rsvp_get", "POST", {
+        token: token
+    });
+}
 
+async function saveRsvp(
+    token,
+    attendance,
+    confirmedGuestIds,
+    language
+) {
+    return request("rsvp_save", "POST", {
+        token: token,
+        attendance: attendance,
+        confirmedGuestIds: confirmedGuestIds,
+        language: language.toUpperCase()
+    });
+}
+
+async function saveMessage(
+    token,
+    senderName,
+    message,
+    language
+) {
+    return request("message_save", "POST", {
+        token: token,
+        senderName: senderName,
+        message: message,
+        language: language.toUpperCase()
+    });
+}
     return Object.freeze({
         health,
         getInvitation,
-        getTokenFromUrl
+        getTokenFromUrl,
+        getRsvp,
+        saveRsvp,
+        saveMessage,
     });
 
 })();
