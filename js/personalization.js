@@ -46,11 +46,26 @@ const InvitationPersonalization = (() => {
             };
         }
 
-        invitation = Object.freeze({
-            displayName: data.displayName,
-            authorizedPasses: data.authorizedPasses,
-            preferredLanguage: data.preferredLanguage.toLowerCase()
-        });
+invitation = Object.freeze({
+    displayName: data.displayName,
+    authorizedPasses: data.authorizedPasses,
+    preferredLanguage: data.preferredLanguage.toLowerCase(),
+
+    guests: Object.freeze(
+        (data.guests || []).map(guest =>
+            Object.freeze({
+                guestId: guest.guestId,
+                firstName: guest.firstName,
+                lastName: guest.lastName
+            })
+        )
+    ),
+
+    features: Object.freeze({
+        rsvpEnabled: data.features?.rsvpEnabled === true,
+        messagesEnabled: data.features?.messagesEnabled === true
+    })
+});
 
         return { success: true };
     }
