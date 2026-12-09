@@ -713,6 +713,42 @@ a:focus-visible {
     margin-top: 6px;
 }
 
+
+/* Event Locations v0.7 */
+
+.location-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    background: #92765d;
+    color: #ffffff;
+    border: 1px solid #92765d;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.location-button:hover {
+    background: #73583e;
+    color: #ffffff;
+}
+
+.location-button:focus-visible {
+    outline: 2px solid #73583e;
+    outline-offset: 3px;
+}
+
+#ceremony-location h3,
+#reception-location h3 {
+    color: #73583e;
+    margin-bottom: 12px;
+}
+
+#ceremony-location p,
+#reception-location p {
+    margin: 8px 0;
+}
 @media (max-width: 480px) {
     .event-countdown {
         gap: 6px;
