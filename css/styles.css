@@ -754,3 +754,28 @@ a:focus-visible {
         gap: 6px;
     }
 }
+
+/* Event Calendar v0.7 */
+
+.event-calendar {
+    margin: 16px auto;
+    max-width: 420px;
+    text-align: center;
+    color: #73583e;
+}
+
+.event-calendar[hidden] {
+    display: none;
+}
+
+.event-calendar a,
+.event-calendar button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 12px auto;
+}
+
+.event-calendar p {
+    margin: 8px 0;
+}
