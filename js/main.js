@@ -1,7 +1,7 @@
 
 /* =====================================
    XV-2027 Digital Invitation
-   Version 0.5
+   Version 0.6
    Main Application Controller
    ===================================== */
 
@@ -12,7 +12,7 @@ const appConfig = {
 
     projectId: "XV-2027",
 
-    version: "0.5",
+    version: "0.6",
 
     environment: "development",
 
@@ -48,8 +48,6 @@ document.addEventListener("DOMContentLoaded", () => {
     initializeLanguage();
 
     initializeInvitation();
-
-    initializeDemoForms();
 
     initializePersonalization();
 
@@ -400,6 +398,8 @@ async function initializePersonalization() {
         updatePersonalizationStatus();
 
         openButton.disabled = false;
+
+        GuestResponses.initialize();
 
     } catch {
 
