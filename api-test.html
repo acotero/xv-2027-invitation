@@ -365,7 +365,14 @@ async function runConcurrencyTest() {
                     TEST_TOKENS[key]
                 );
 
-            assertInvitation(response, name, passes);
+if (!response.success) {
+    throw new Error(
+        key + " | " +
+        (response.error?.code || "UNKNOWN_ERROR")
+    );
+}
+
+assertInvitation(response, name, passes);
 
             const expectedIds = {
                 individual: ["TEST-G001"],
@@ -401,6 +408,16 @@ async function runConcurrencyTest() {
         simultaneousRequests: requests.length,
         passed: passed,
         failed: requests.length - passed,
+        failureDetails: responses
+    .map((result, index) => ({
+        request: index + 1,
+        invitation: requests[index][0],
+        status: result.status,
+        error: result.status === "rejected"
+            ? result.reason.message
+            : null
+    }))
+    .filter(result => result.status === "rejected"),
         successRate: passed / requests.length * 100,
         durationMs: Math.round(
             performance.now() - startedAt
