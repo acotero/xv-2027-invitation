@@ -13,6 +13,96 @@
             box-sizing: border-box;
         }
 
+<script>
+async function runConcurrencyTest() {
+    const summary = document.getElementById("summary");
+    summary.textContent = "Running concurrency test...";
+
+    const startedAt = performance.now();
+
+    const requests = [
+        ["individual", "Emma Demo", 1],
+        ["family", "Familia Demo", 3],
+        ["dama", "Olivia Demo", 1],
+        ["individual", "Emma Demo", 1],
+        ["family", "Familia Demo", 3],
+        ["dama", "Olivia Demo", 1]
+    ];
+
+    const responses = await Promise.allSettled(
+        requests.map(async ([key, name, passes]) => {
+            const response =
+                await InvitationAPI.getInvitation(
+                    TEST_TOKENS[key]
+                );
+
+            assertInvitation(response, name, passes);
+
+            const expectedIds = {
+                individual: ["TEST-G001"],
+                family: [
+                    "TEST-G002",
+                    "TEST-G003",
+                    "TEST-G004"
+                ],
+                dama: ["TEST-G005"]
+            };
+
+            const actualIds = response.data.guests
+                .map(guest => guest.guestId)
+                .sort();
+
+            assert(
+                JSON.stringify(actualIds) ===
+                JSON.stringify(expectedIds[key])
+            );
+
+            return true;
+        })
+    );
+
+    const passed = responses.filter(
+        result => result.status === "fulfilled"
+    ).length;
+
+    summary.textContent = JSON.stringify({
+        projectId: "XV-2027",
+        version: "0.4",
+        suite: "Concurrent API Requests",
+        simultaneousRequests: requests.length,
+        passed: passed,
+        failed: requests.length - passed,
+        successRate: passed / requests.length * 100,
+        durationMs: Math.round(
+            performance.now() - startedAt
+        ),
+        status: passed === requests.length
+            ? "PASS" : "FAIL"
+    }, null, 2);
+}
+
+const concurrencyButton = document.createElement("button");
+
+concurrencyButton.textContent = "Run Concurrency Test";
+concurrencyButton.style.marginTop = "12px";
+concurrencyButton.style.marginLeft = "8px";
+
+document.getElementById("runTests")
+    .after(concurrencyButton);
+
+concurrencyButton.addEventListener("click", async () => {
+    concurrencyButton.disabled = true;
+    button.disabled = true;
+
+    try {
+        await runConcurrencyTest();
+    } finally {
+        concurrencyButton.disabled = false;
+        button.disabled = false;
+    }
+});
+</script>
+        
         body {
             font-family: Arial, sans-serif;
             background: #f4f6f8;
