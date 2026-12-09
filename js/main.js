@@ -1,7 +1,7 @@
 
 /* =====================================
    XV-2027 Digital Invitation
-   Version 0.3
+   Version 0.5
    Main Application Controller
    ===================================== */
 
@@ -12,7 +12,7 @@ const appConfig = {
 
     projectId: "XV-2027",
 
-    version: "0.3",
+    version: "0.5",
 
     environment: "development",
 
@@ -28,7 +28,7 @@ const appConfig = {
     features: {
 
         scrollAnimations: true,
-        guestPersonalization: false,
+        guestPersonalization: true,
         countdown: false,
         maps: false,
         calendar: false,
@@ -50,6 +50,8 @@ document.addEventListener("DOMContentLoaded", () => {
     initializeInvitation();
 
     initializeDemoForms();
+
+    initializePersonalization();
 
     console.log(
         "XV-2027 Invitation v" + appConfig.version
@@ -90,6 +92,9 @@ function initializeInvitation() {
 /* 04. Open invitation */
 
 function openInvitation() {
+   if (!personalizationAuthorized) {
+        return;
+    }
 
     const invitationContent = document.getElementById(
         "invitation-content"
@@ -221,6 +226,198 @@ function showFormStatus(elementId, translationKey) {
     statusElement.hidden = false;
 
 }
+
+/* =====================================
+   v0.5 - Personalization Controller
+   ===================================== */
+
+let personalizationAuthorized = false;
+
+let personalizationState = "loading";
+
+const personalizationMessages = {
+    es: {
+        loading: "Validando invitación...",
+        ready: "",
+        denied: "Esta invitación no está disponible. Verifica tu enlace.",
+        unavailable: "Servicio temporalmente no disponible. Intenta nuevamente más tarde."
+    },
+    en: {
+        loading: "Validating invitation...",
+        ready: "",
+        denied: "This invitation is unavailable. Please check your link.",
+        unavailable: "Service temporarily unavailable. Please try again later."
+    }
+};
+
+function updatePersonalizationStatus() {
+
+    const status = document.getElementById(
+        "invitation-status"
+    );
+
+    if (!status) return;
+
+    const messages =
+        personalizationMessages[currentLanguage] ||
+        personalizationMessages.es;
+
+    status.textContent = messages[personalizationState];
+
+    status.hidden = personalizationState === "ready";
+}
+
+function renderPersonalizedDetails() {
+
+    if (!personalizationAuthorized) return;
+
+    const data = InvitationPersonalization.getData();
+
+    if (!data) return;
+
+    InvitationPersonalization.render(currentLanguage);
+
+    const passes = data.authorizedPasses;
+
+    const passText = currentLanguage === "es"
+        ? passes === 1
+            ? "1 pase reservado"
+            : passes + " pases reservados"
+        : passes === 1
+            ? "1 reserved seat"
+            : passes + " reserved seats";
+
+    const digitalName = document.querySelector(
+        "#digital-pass h3"
+    );
+
+    if (digitalName) {
+        digitalName.removeAttribute("data-i18n");
+        digitalName.textContent = data.displayName;
+    }
+
+    const digitalSeats = document.querySelector(
+        "#digital-pass .digital-pass p[data-i18n='guestPass'], #digital-pass .personalized-seats"
+    );
+
+    if (digitalSeats) {
+        digitalSeats.removeAttribute("data-i18n");
+        digitalSeats.classList.add("personalized-seats");
+        digitalSeats.textContent = passText;
+    }
+
+    const guestCount = document.getElementById(
+        "guest-count"
+    );
+
+    if (guestCount) {
+
+        const previousValue = guestCount.value;
+
+        guestCount.replaceChildren();
+
+        for (let count = 0; count <= passes; count++) {
+            const option = document.createElement("option");
+
+            option.value = String(count);
+            option.textContent = String(count);
+
+            guestCount.appendChild(option);
+        }
+
+        if (Number(previousValue) <= passes) {
+            guestCount.value = previousValue;
+        }
+    }
+
+    const authorizedLabel = document.querySelector(
+        "#rsvp-form .form-help"
+    );
+
+    if (authorizedLabel) {
+
+        authorizedLabel.textContent =
+            translate("rsvpAuthorized") + ": " + passes;
+    }
+}
+
+async function initializePersonalization() {
+
+    const openButton = document.getElementById(
+        "open-invitation"
+    );
+
+    const content = document.getElementById(
+        "invitation-content"
+    );
+
+    if (!openButton || !content) return;
+
+    personalizationAuthorized = false;
+    personalizationState = "loading";
+
+    openButton.disabled = true;
+    content.hidden = true;
+
+    updatePersonalizationStatus();
+
+    document.addEventListener("languageChanged", () => {
+
+        updatePersonalizationStatus();
+
+        renderPersonalizedDetails();
+    });
+
+    try {
+
+        const result =
+            await InvitationPersonalization.load();
+
+        if (!result.success) {
+
+            personalizationState =
+                ["INVALID_TOKEN", "ACCESS_DENIED"]
+                    .includes(result.code)
+                    ? "denied"
+                    : "unavailable";
+
+            updatePersonalizationStatus();
+
+            return;
+        }
+
+        const data =
+            InvitationPersonalization.getData();
+
+        personalizationAuthorized = true;
+
+        setLanguage(data.preferredLanguage);
+
+        renderPersonalizedDetails();
+
+        personalizationState = "ready";
+
+        updatePersonalizationStatus();
+
+        openButton.disabled = false;
+
+    } catch {
+
+        personalizationAuthorized = false;
+        personalizationState = "unavailable";
+
+        openButton.disabled = true;
+        content.hidden = true;
+
+        updatePersonalizationStatus();
+    }
+}
+
+/* Reload when a different invitation link is opened. */
+
+window.addEventListener("hashchange", () => {
+    window.location.reload();
+});
 
 
 /* =====================================
