@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>XV-2027 | API Integration Tests</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #243142;
+            max-width: 850px;
+            margin: auto;
+            padding: 24px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        button {
+            background: #245c46;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+        }
+
+        .result {
+            padding: 12px 0;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .pass {
+            color: #21834b;
+        }
+
+        .fail {
+            color: #bd3030;
+        }
+
+        pre {
+            background: #f1f3f5;
+            padding: 16px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>XV-2027</h1>
+        <h2>API Integration Tests</h2>
+        <p>Backend v0.4 — Development</p>
+
+        <button id="runTests">
+            Run Integration Tests
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>Test Results</h2>
+        <div id="results">Ready to execute.</div>
+    </div>
+
+    <div class="card">
+        <h2>Summary</h2>
+        <pre id="summary">Pending</pre>
+    </div>
+
+    <script src="js/api.js"></script>
+
+    <script>
+        "use strict";
+
+        const TEST_TOKENS = Object.freeze({
+            individual: "1".repeat(64),
+            family: "2".repeat(64),
+            dama: "3".repeat(64),
+            cancelled: "4".repeat(64),
+            unknown: "5".repeat(64)
+        });
+
+        const button = document.getElementById("runTests");
+        const results = document.getElementById("results");
+        const summary = document.getElementById("summary");
+
+        function assert(condition) {
+            if (condition !== true) {
+                throw new Error("Assertion failed.");
+            }
+        }
+
+        function assertInvitation(
+            response,
+            expectedName,
+            expectedPasses
+        ) {
+            assert(response.success === true);
+            assert(response.data.displayName === expectedName);
+            assert(response.data.authorizedPasses === expectedPasses);
+            assert(Array.isArray(response.data.guests));
+            assert(response.data.guests.length === expectedPasses);
+        }
+
+        function assertDenied(response) {
+            assert(response.success === false);
+            assert(response.error.code === "ACCESS_DENIED");
+            assert(response.data == null);
+        }
+
+        const tests = [
+
+            ["WEB-TC01", "Backend connectivity", async () => {
+
+                const response = await InvitationAPI.health();
+
+                assert(response.success === true);
+                assert(response.data.projectId === "XV-2027");
+                assert(response.data.version === "0.4");
+                assert(response.data.status === "online");
+
+            }],
+
+            ["WEB-TC02", "Individual invitation", async () => {
+
+                const response = await InvitationAPI.getInvitation(
+                    TEST_TOKENS.individual
+                );
+
+                assertInvitation(response, "Emma Demo", 1);
+
+            }],
+
+            ["WEB-TC03", "Family invitation", async () => {
+
+                const response = await InvitationAPI.getInvitation(
+                    TEST_TOKENS.family
+                );
+
+                assertInvitation(response, "Familia Demo", 3);
+
+            }],
+
+            ["WEB-TC04", "Dama invitation", async () => {
+
+                const response = await InvitationAPI.getInvitation(
+                    TEST_TOKENS.dama
+                );
+
+                assertInvitation(response, "Olivia Demo", 1);
+
+            }],
+
+            ["WEB-TC05", "Cancelled invitation rejected", async () => {
+
+                const response = await InvitationAPI.getInvitation(
+                    TEST_TOKENS.cancelled
+                );
+
+                assertDenied(response);
+
+            }],
+
+            ["WEB-TC06", "Unknown token rejected", async () => {
+
+                const response = await InvitationAPI.getInvitation(
+                    TEST_TOKENS.unknown
+                );
+
+                assertDenied(response);
+
+            }],
+
+            ["WEB-TC07", "Invalid token rejected", async () => {
+
+                const response = await InvitationAPI.getInvitation(
+                    "invalid"
+                );
+
+                assert(response.success === false);
+                assert(response.error.code === "INVALID_TOKEN");
+
+            }],
+
+            ["WEB-TC08", "Guest data isolation", async () => {
+
+                const response = await InvitationAPI.getInvitation(
+                    TEST_TOKENS.individual
+                );
+
+                assert(response.success === true);
+                assert(response.data.guests.length === 1);
+
+                assert(
+                    response.data.guests[0].guestId === "TEST-G001"
+                );
+
+            }],
+
+            ["WEB-TC09", "Private data protection", async () => {
+
+                const response = await InvitationAPI.getInvitation(
+                    TEST_TOKENS.family
+                );
+
+                assert(response.success === true);
+
+                const expectedKeys = [
+                    "displayName",
+                    "authorizedPasses",
+                    "preferredLanguage",
+                    "guests",
+                    "features"
+                ].sort();
+
+                const actualKeys = Object.keys(
+                    response.data
+                ).sort();
+
+                assert(
+                    JSON.stringify(actualKeys) ===
+                    JSON.stringify(expectedKeys)
+                );
+
+                response.data.guests.forEach(guest => {
+                    assert(
+                        JSON.stringify(Object.keys(guest).sort()) ===
+                        JSON.stringify(
+                            ["guestId", "firstName", "lastName"].sort()
+                        )
+                    );
+                });
+
+            }],
+
+            ["WEB-TC10", "Language and feature settings", async () => {
+
+                const response = await InvitationAPI.getInvitation(
+                    TEST_TOKENS.family
+                );
+
+                assert(response.success === true);
+                assert(response.data.preferredLanguage === "ES");
+                assert(response.data.features.rsvpEnabled === false);
+                assert(response.data.features.messagesEnabled === false);
+
+            }]
+        ];
+
+        async function runTests() {
+
+            button.disabled = true;
+            results.replaceChildren();
+            summary.textContent = "Running tests...";
+
+            let passed = 0;
+            let failed = 0;
+
+            const startedAt = performance.now();
+
+            try {
+
+                for (const [id, description, callback] of tests) {
+
+                    const row = document.createElement("div");
+                    row.className = "result";
+
+                    row.textContent =
+                        id + " | " + description + " | RUNNING";
+
+                    results.appendChild(row);
+
+                    try {
+
+                        await callback();
+
+                        passed++;
+
+                        row.classList.add("pass");
+
+                        row.textContent =
+                            "PASS | " + id + " | " + description;
+
+                    } catch (error) {
+
+                        failed++;
+
+                        row.classList.add("fail");
+
+                        row.textContent =
+                            "FAIL | " + id + " | " + description;
+
+                    }
+                }
+
+                summary.textContent = JSON.stringify({
+                    projectId: "XV-2027",
+                    version: "0.4",
+                    suite: "Frontend API Integration",
+                    total: tests.length,
+                    passed: passed,
+                    failed: failed,
+                    successRate: passed / tests.length * 100,
+                    durationMs: Math.round(
+                        performance.now() - startedAt
+                    ),
+                    status: failed === 0 &&
+                            passed === tests.length
+                        ? "PASS"
+                        : "FAIL"
+                }, null, 2);
+
+            } finally {
+
+                button.disabled = false;
+
+            }
+        }
+
+        button.addEventListener("click", runTests);
+
+    </script>
+
+</body>
+</html>
