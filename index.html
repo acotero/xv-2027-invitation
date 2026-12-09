@@ -26,6 +26,7 @@
     <script src="js/personalization.js" defer></script>
     <script src="js/guest-responses.js" defer></script>
     <script src="js/event-config.js" defer></script>
+    <script src="js/countdown.js" defer></script>
     <script src="js/main.js" defer></script>
 
 </head>
@@ -157,59 +158,24 @@
 
         <!-- 02. COUNTDOWN -->
 
-        <section id="countdown"
-                 class="section section-alt animate-on-scroll">
+<section id="countdown"
+         class="section section-alt animate-on-scroll">
 
-            <div class="section-icon"
-                 aria-hidden="true">◷</div>
+    <div class="section-icon"
+         aria-hidden="true">◷</div>
 
-            <h2 data-i18n="countdownTitle">
-                La cuenta regresiva
-            </h2>
+    <h2 data-i18n="countdownTitle">
+        La cuenta regresiva
+    </h2>
 
-            <p data-i18n="countdownIntro">
-                Cada día falta menos
-            </p>
+    <p data-i18n="countdownIntro">
+        Cada día falta menos
+    </p>
 
-            <div class="countdown">
+    <div id="event-countdown"
+         class="event-countdown"></div>
 
-                <div class="countdown-item">
-                    <span id="countdown-days"
-                          class="countdown-value">—</span>
-                    <span class="countdown-label"
-                          data-i18n="days">Días</span>
-                </div>
-
-                <div class="countdown-item">
-                    <span id="countdown-hours"
-                          class="countdown-value">—</span>
-                    <span class="countdown-label"
-                          data-i18n="hours">Horas</span>
-                </div>
-
-                <div class="countdown-item">
-                    <span id="countdown-minutes"
-                          class="countdown-value">—</span>
-                    <span class="countdown-label"
-                          data-i18n="minutes">Minutos</span>
-                </div>
-
-                <div class="countdown-item">
-                    <span id="countdown-seconds"
-                          class="countdown-value">—</span>
-                    <span class="countdown-label"
-                          data-i18n="seconds">Segundos</span>
-                </div>
-
-            </div>
-
-            <p class="muted"
-               data-i18n="countdownPending">
-                La cuenta regresiva estará disponible
-                cuando se confirme la fecha.
-            </p>
-
-        </section>
+</section>
 
 
         <!-- 03. RELIGIOUS CEREMONY -->
