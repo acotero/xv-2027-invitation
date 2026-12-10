@@ -398,8 +398,8 @@ async function initializePersonalization() {
 
         openButton.disabled = false;
 
-        GuestResponses.initialize();
-        DigitalPass.initialize();
+        await GuestResponses.initialize();
+        await DigitalPass.initialize();
 
     } catch {
 
