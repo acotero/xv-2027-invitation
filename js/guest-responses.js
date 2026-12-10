@@ -68,7 +68,7 @@ const GuestResponses = (() => {
         return node;
     }
 
-    function initialize() {
+async function initialize() {
 
         if (initialized) return;
 
@@ -453,7 +453,7 @@ const GuestResponses = (() => {
         refresh();
 
         if (data.features.rsvpEnabled) {
-            loadRsvp();
+            await loadRsvp();
         }
     }
 
