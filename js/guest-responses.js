@@ -371,6 +371,8 @@ const GuestResponses = (() => {
             rsvpState = "saving";
             refresh();
 
+            DigitalPass.invalidate();
+
             try {
 
                 const response =
@@ -389,6 +391,8 @@ const GuestResponses = (() => {
                 rsvpState = "error";
 
             } finally {
+
+                await DigitalPass.refresh();
 
                 busy = false;
                 refresh();
