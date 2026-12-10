@@ -157,13 +157,21 @@ async function saveMessage(
         language: language.toUpperCase()
     });
 }
-    return Object.freeze({
-        health,
-        getInvitation,
-        getTokenFromUrl,
-        getRsvp,
-        saveRsvp,
-        saveMessage,
+
+   async function getDigitalPass(token) {
+    return request("digital_pass", "POST", {
+        token: token
     });
+}
+   
+return Object.freeze({
+    health,
+    getInvitation,
+    getTokenFromUrl,
+    getRsvp,
+    saveRsvp,
+    saveMessage,
+    getDigitalPass
+});
 
 })();
