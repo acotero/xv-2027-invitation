@@ -301,7 +301,6 @@ function renderPersonalizedDetails() {
     if (digitalSeats) {
         digitalSeats.removeAttribute("data-i18n");
         digitalSeats.classList.add("personalized-seats");
-        digitalSeats.textContent = passText;
     }
 
     const guestCount = document.getElementById(
@@ -400,6 +399,7 @@ async function initializePersonalization() {
         openButton.disabled = false;
 
         GuestResponses.initialize();
+        DigitalPass.initialize();
 
     } catch {
 
