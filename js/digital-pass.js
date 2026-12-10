@@ -74,9 +74,18 @@ const DigitalPass = (() => {
             "digital-pass-help"
         );
 
-        if (!qr || !name || !seats || !status || !help) {
-            return;
-        }
+if (!qr || !name || !seats || !status || !help) {
+
+    console.error("Digital Pass: Missing HTML elements", {
+        qr: !!qr,
+        name: !!name,
+        seats: !!seats,
+        status: !!status,
+        help: !!help
+    });
+
+    return;
+}
 
         name.removeAttribute("data-i18n");
         seats.removeAttribute("data-i18n");
@@ -216,7 +225,7 @@ const DigitalPass = (() => {
 
     }
 
-    function initialize() {
+async function initialize() {
 
         if (initialized) return;
 
