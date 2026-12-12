@@ -12,7 +12,7 @@ const appConfig = {
 
     projectId: "XV-2027",
 
-    version: "0.6",
+    version: "0.9.1",
 
     environment: "development",
 
@@ -368,7 +368,7 @@ async function initializePersonalization() {
     try {
 
         const result =
-            await InvitationPersonalization.load();
+            await InvitationPersonalization.load(true);
 
         if (!result.success) {
 
@@ -398,8 +398,8 @@ async function initializePersonalization() {
 
         openButton.disabled = false;
 
-        await GuestResponses.initialize();
-        await DigitalPass.initialize();
+        await GuestResponses.initialize(result.bootstrap.rsvp);
+        await DigitalPass.initialize(result.bootstrap.digitalPass);
 
     } catch {
 
