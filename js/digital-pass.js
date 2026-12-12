@@ -146,7 +146,7 @@ if (!qr || !name || !seats || !status || !help) {
                 : t.pendingHelp;
     }
 
-    async function refresh() {
+    async function refresh(initialPass) {
 
         const id = ++requestId;
 
@@ -164,7 +164,7 @@ if (!qr || !name || !seats || !status || !help) {
             }
 
             const response =
-                await InvitationAPI.getDigitalPass(token);
+                initialPass === undefined ? await InvitationAPI.getDigitalPass(token) : {success: true, data: initialPass};
 
             if (id !== requestId) return;
 
@@ -225,7 +225,7 @@ if (!qr || !name || !seats || !status || !help) {
 
     }
 
-async function initialize() {
+async function initialize(initialPass) {
 
         if (initialized) return;
 
@@ -235,7 +235,7 @@ async function initialize() {
             "languageChanged", render
         );
 
-        refresh();
+        await refresh(initialPass);
     }
 
     return Object.freeze({
