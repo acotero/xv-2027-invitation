@@ -6,7 +6,7 @@ const InvitationPersonalization = (() => {
 
     let invitation = null;
 
-    async function load() {
+    async function load(useBootstrap = false) {
 
         invitation = null;
 
@@ -20,7 +20,7 @@ const InvitationPersonalization = (() => {
         }
 
         const response =
-            await InvitationAPI.getInvitation(token);
+            await (useBootstrap ? InvitationAPI.getBootstrap(token) : InvitationAPI.getInvitation(token));
 
         if (!response.success) {
             return {
@@ -29,7 +29,10 @@ const InvitationPersonalization = (() => {
             };
         }
 
-        const data = response.data;
+        const data = useBootstrap ? response.data?.invitation : response.data;
+        if (useBootstrap && (!response.data?.rsvp || !response.data?.digitalPass)) {
+            return {success: false, code: "INVALID_RESPONSE"};
+        }
 
         if (
             !data ||
@@ -67,7 +70,7 @@ invitation = Object.freeze({
     })
 });
 
-        return { success: true };
+        return { success: true, bootstrap: useBootstrap ? response.data : null };
     }
 
     function getData() {
