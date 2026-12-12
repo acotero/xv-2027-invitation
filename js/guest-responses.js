@@ -68,7 +68,7 @@ const GuestResponses = (() => {
         return node;
     }
 
-async function initialize() {
+async function initialize(initialRsvp) {
 
         if (initialized) return;
 
@@ -280,7 +280,7 @@ async function initialize() {
             "languageChanged", refresh
         );
 
-        async function loadRsvp() {
+        async function loadRsvp(initial) {
 
             if (busy) return;
 
@@ -292,7 +292,7 @@ async function initialize() {
             try {
 
                 const response =
-                    await InvitationAPI.getRsvp(token);
+                    initial === undefined ? await InvitationAPI.getRsvp(token) : {success: true, data: initial};
 
                 if (!response.success) {
                     throw new Error("RSVP unavailable");
@@ -337,7 +337,7 @@ async function initialize() {
             }
         }
 
-        retryButton.addEventListener("click", loadRsvp);
+        retryButton.addEventListener("click", () => loadRsvp());
 
         rsvpForm.addEventListener("submit", async event => {
 
@@ -453,7 +453,7 @@ async function initialize() {
         refresh();
 
         if (data.features.rsvpEnabled) {
-            await loadRsvp();
+            await loadRsvp(initialRsvp);
         }
     }
 
