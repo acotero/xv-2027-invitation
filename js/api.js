@@ -164,7 +164,12 @@ async function saveMessage(
     });
 }
    
+function getBootstrap(token) {
+    return request("invitation_bootstrap", "POST", {token});
+}
+
 return Object.freeze({
+    getBootstrap,
     health,
     getInvitation,
     getTokenFromUrl,
