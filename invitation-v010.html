@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<meta content="#f8f1e9" name="theme-color"/>
+<title>XV 2027 | Cinematic Orchid Invitation</title>
+<link href="css/styles.css" rel="stylesheet"/>
+<script defer="" src="js/i18n.js"></script>
+<script defer="" src="js/animations.js"></script>
+<script defer="" src="js/api.js?v=091"></script>
+<script defer="" src="js/personalization.js?v=091"></script>
+<script defer="" src="js/guest-responses.js?v=091"></script>
+<script defer="" src="js/event-config.js"></script>
+<script defer="" src="js/countdown.js"></script>
+<script defer="" src="js/locations.js"></script>
+<script defer="" src="js/calendar.js"></script>
+<script src="js/vendor/qrcode.min.js"></script>
+<script defer="" src="js/digital-pass.js?v=091"></script>
+<script defer="" src="js/main.js?v=091"></script>
+<link href="css/invitation-v010.css" rel="stylesheet"/><script defer="" src="js/visual-v010.js"></script></head>
+<body>
+<!-- =================================
+         XV-2027 Digital Invitation
+         Version 0.3
+         ================================= -->
+<!-- LANGUAGE SELECTOR -->
+<nav aria-label="Idioma / Language" class="language-selector">
+<button aria-pressed="true" class="language-button active" data-lang="es" type="button">
+            ES
+        </button>
+<button aria-pressed="false" class="language-button" data-lang="en" type="button">
+            EN
+        </button>
+</nav>
+<!-- 00. INVITATION COVER -->
+<header class="cover orchid-hero" id="cover"><div aria-hidden="true" class="orchid-wash" data-speed=".22"></div><div aria-hidden="true" class="orchid-frame" data-speed=".12"></div><div aria-hidden="true" class="orchid-floral top" data-speed=".48"></div><div aria-hidden="true" class="orchid-floral bottom" data-speed=".27"></div><div aria-hidden="true" class="orchid-petals"></div>
+<div class="cover-content">
+<div aria-hidden="true" class="ornament">
+                ✧
+            </div>
+<p class="eyebrow" data-i18n="coverIntro">
+                Estás invitado a mis
+            </p>
+<div class="xv">XV</div>
+<h1 data-i18n="coverTitle">
+                Mis quince años
+            </h1>
+<p class="year">2027</p>
+<p class="subtitle" data-i18n="coverSubtitle">
+                Una noche inolvidable
+            </p>
+<button aria-controls="invitation-content" aria-expanded="false" class="primary-button" data-i18n="openInvitation" disabled="" id="open-invitation" type="button">
+                Abrir invitación
+            </button>
+<p aria-live="polite" id="invitation-status" role="status">
+                Validando invitación...
+            </p>
+<p class="location">
+                Columbus · Indiana
+            </p>
+</div>
+</header>
+<!-- MAIN INVITATION CONTENT -->
+<main hidden="" id="invitation-content" tabindex="-1">
+<!-- 01. PERSONALIZED WELCOME -->
+<section class="section animate-on-scroll" id="welcome">
+<div aria-hidden="true" class="ornament">✧</div>
+<p class="eyebrow" data-i18n="guestIntro">
+                Invitación especial para
+            </p>
+<h2 class="guest-name" data-i18n="guestName">
+                Invitado de prueba
+            </h2>
+<div class="guest-pass">
+<span data-i18n="guestPass">
+                    1 pase reservado
+                </span>
+</div>
+<p data-i18n="welcomeMessage">
+                Me encantará compartir este día
+                tan especial contigo.
+            </p>
+</section>
+<!-- 02. COUNTDOWN -->
+<div class="orchid-story"><div aria-hidden="true" class="orchid-portrait"><div class="orchid-art"><svg preserveaspectratio="xMidYMid slice" viewbox="0 0 600 900" xmlns="http://www.w3.org/2000/svg"><defs><lineargradient id="b0" x2="0" y2="1"><stop stop-color="#738775"></stop><stop offset="1" stop-color="#e6d5bd"></stop></lineargradient><lineargradient id="d0"><stop stop-color="#b97d98"></stop><stop offset=".5" stop-color="#f1dce6"></stop><stop offset="1" stop-color="#b97d98"></stop></lineargradient></defs><rect fill="url(#b0)" height="900" width="600"></rect><path d="M85 900 V280 A215 215 0 0 1 515 280 V900" fill="#e9d9c5" stroke="#c5ad8b" stroke-width="22"></path><path d="M125 900 V280 A175 175 0 0 1 475 280 V900" fill="#b7c3ad"></path><ellipse cx="300" cy="370" fill="#d6b29a" rx="42" ry="55"></ellipse><path d="M256 370 Q246 280 300 299 Q365 298 347 402 L325 420 L325 340 Q285 366 256 370" fill="#493b37"></path><path d="M265 423 Q300 445 335 423 L340 520 Q440 650 510 830 Q300 900 90 830 Q160 650 260 520Z" fill="url(#d0)"></path><path d="M265 520 Q240 680 175 845 M300 520 V865 M335 520 Q360 680 425 845" fill="none" opacity=".6" stroke="#fff2eb" stroke-width="4"></path><text fill="#fff" font-family="Georgia" font-size="18" text-anchor="middle" x="300" y="95">RETRATO PROVISIONAL 01</text></svg></div></div><div class="orchid-panel"><section class="section section-alt animate-on-scroll" id="countdown">
+<div aria-hidden="true" class="section-icon">◷</div>
+<h2 data-i18n="countdownTitle">
+        La cuenta regresiva
+    </h2>
+<p data-i18n="countdownIntro">
+        Cada día falta menos
+    </p>
+<div class="event-countdown" id="event-countdown"></div>
+</section><section class="section section-alt animate-on-scroll" id="reception">
+<div aria-hidden="true" class="section-icon">✧</div>
+<h2 data-i18n="receptionTitle">
+        Recepción
+    </h2>
+<p data-i18n="receptionIntro">
+        Celebremos juntos una noche inolvidable.
+    </p>
+<div class="info-card" id="reception-location"></div>
+<div class="event-calendar" id="reception-calendar"></div>
+</section><section class="section animate-on-scroll" id="calendar">
+<div aria-hidden="true" class="section-icon">▦</div>
+<h2 data-i18n="calendarTitle">
+                Reserva la fecha
+            </h2>
+<p data-i18n="calendarIntro">
+                Agrega este día especial a tu calendario.
+            </p>
+<button class="primary-button" data-i18n="addCalendar" disabled="" id="add-calendar" type="button">
+                Agregar al calendario
+            </button>
+<p class="muted" data-i18n="calendarPending">
+                Disponible cuando se confirme
+                la fecha del evento.
+            </p>
+</section><section class="section section-alt animate-on-scroll" id="schedule">
+<div aria-hidden="true" class="section-icon">◷</div>
+<h2 data-i18n="scheduleTitle">
+                Programa del evento
+            </h2>
+<p data-i18n="scheduleIntro">
+                Estos son algunos de los momentos
+                que compartiremos.
+            </p>
+<div class="timeline">
+
+<div class="timeline-item">
+<span class="timeline-time" data-i18n="pendingTime">
+                        Horario por confirmar
+                    </span>
+<h3 class="timeline-title" data-i18n="scheduleWelcome">
+                        Recepción de invitados
+                    </h3>
+</div>
+<div class="timeline-item">
+<h3 class="timeline-title" data-i18n="scheduleEntrance">
+                        Entrada de la quinceañera
+                    </h3>
+</div>
+<div class="timeline-item">
+<h3 class="timeline-title" data-i18n="scheduleFamily">
+                        Presentación familiar
+                    </h3>
+</div>
+<div class="timeline-item">
+<h3 class="timeline-title" data-i18n="scheduleFatherDance">
+                        Vals con mi papá
+                    </h3>
+</div>
+<div class="timeline-item">
+<h3 class="timeline-title" data-i18n="scheduleTraditionalWaltz">
+                        Vals tradicional
+                    </h3>
+</div>
+<div class="timeline-item">
+<h3 class="timeline-title" data-i18n="scheduleDinner">
+                        Cena
+                    </h3>
+</div>
+<div class="timeline-item">
+<h3 class="timeline-title" data-i18n="scheduleSurpriseDance">
+                        Baile sorpresa
+                    </h3>
+</div>
+<div class="timeline-item">
+<h3 class="timeline-title" data-i18n="scheduleSpeech">
+                        Palabras de la quinceañera
+                    </h3>
+</div>
+<div class="timeline-item">
+<h3 class="timeline-title" data-i18n="scheduleCake">
+                        Corte del pastel
+                    </h3>
+</div>
+<div class="timeline-item">
+<h3 class="timeline-title" data-i18n="scheduleParty">
+                        Fiesta y baile
+                    </h3>
+</div>
+<div class="timeline-item">
+<h3 class="timeline-title" data-i18n="scheduleClosing">
+                        Despedida
+                    </h3>
+</div>
+</div>
+<p class="muted" data-i18n="schedulePending">
+                Programa preliminar.
+                Horarios y orden por confirmar.
+            </p>
+</section></div></div>
+<!-- 03. RELIGIOUS CEREMONY -->
+
+<!-- 04. RECEPTION -->
+
+<!-- 05. SAVE THE DATE -->
+
+<!-- 06. EVENT SCHEDULE -->
+
+<!-- 07. DRESS CODE -->
+<div class="orchid-story"><div aria-hidden="true" class="orchid-portrait"><div class="orchid-art"><svg preserveaspectratio="xMidYMid slice" viewbox="0 0 600 900" xmlns="http://www.w3.org/2000/svg"><defs><lineargradient id="b1" x2="0" y2="1"><stop stop-color="#8c8299"></stop><stop offset="1" stop-color="#e6d5bd"></stop></lineargradient><lineargradient id="d1"><stop stop-color="#a38db8"></stop><stop offset=".5" stop-color="#f1dce6"></stop><stop offset="1" stop-color="#a38db8"></stop></lineargradient></defs><rect fill="url(#b1)" height="900" width="600"></rect><path d="M85 900 V280 A215 215 0 0 1 515 280 V900" fill="#e9d9c5" stroke="#c5ad8b" stroke-width="22"></path><path d="M125 900 V280 A175 175 0 0 1 475 280 V900" fill="#b7c3ad"></path><ellipse cx="300" cy="370" fill="#d6b29a" rx="42" ry="55"></ellipse><path d="M256 370 Q246 280 300 299 Q365 298 347 402 L325 420 L325 340 Q285 366 256 370" fill="#493b37"></path><path d="M265 423 Q300 445 335 423 L340 520 Q440 650 510 830 Q300 900 90 830 Q160 650 260 520Z" fill="url(#d1)"></path><path d="M265 520 Q240 680 175 845 M300 520 V865 M335 520 Q360 680 425 845" fill="none" opacity=".6" stroke="#fff2eb" stroke-width="4"></path><text fill="#fff" font-family="Georgia" font-size="18" text-anchor="middle" x="300" y="95">RETRATO PROVISIONAL 02</text></svg></div></div><div class="orchid-panel"><section class="section animate-on-scroll" id="dress-code">
+<div aria-hidden="true" class="section-icon">◇</div>
+<h2 data-i18n="dressCodeTitle">
+                Código de vestimenta
+            </h2>
+<p data-i18n="dressCodeIntro">
+                Queremos que disfrutes esta
+                celebración con nosotros.
+            </p>
+<div class="dress-code">
+<p class="dress-code-title" data-i18n="dressCodeStyle">
+                    Por definir
+                </p>
+<p class="muted" data-i18n="dressCodePending">
+                    Compartiremos más detalles
+                    próximamente.
+                </p>
+</div>
+</section><section class="section section-alt animate-on-scroll" id="gallery">
+<div aria-hidden="true" class="section-icon">▧</div>
+<h2 data-i18n="galleryTitle">
+                Mis recuerdos
+            </h2>
+<p data-i18n="galleryIntro">
+                Quince años llenos de momentos especiales.
+            </p>
+<div class="gallery">
+<div class="gallery-item">
+<div aria-hidden="true" class="photo-placeholder">✧</div>
+</div>
+<div class="gallery-item">
+<div aria-hidden="true" class="photo-placeholder">✧</div>
+</div>
+<div class="gallery-item">
+<div aria-hidden="true" class="photo-placeholder">✧</div>
+</div>
+<div class="gallery-item">
+<div aria-hidden="true" class="photo-placeholder">✧</div>
+</div>
+</div>
+<p class="muted" data-i18n="galleryPending">
+                Galería de fotografías próximamente.
+            </p>
+</section><section class="section animate-on-scroll" id="parents">
+<div aria-hidden="true" class="section-icon">♡</div>
+<h2 data-i18n="parentsTitle">
+                Información para padres
+            </h2>
+<p data-i18n="parentsIntro">
+                La seguridad y el bienestar de nuestros
+                invitados son importantes para nosotros.
+            </p>
+<div class="parent-info">
+<h3 data-i18n="parentsArrivalTitle">
+                    Llegada de invitados
+                </h3>
+<p data-i18n="parentsArrivalText">
+                    Las instrucciones de llegada se
+                    comunicarán antes del evento.
+                </p>
+<hr/>
+<h3 data-i18n="parentsSupervisionTitle">
+                    Supervisión
+                </h3>
+<p data-i18n="parentsSupervisionText">
+                    La información sobre la supervisión
+                    de menores estará disponible
+                    próximamente.
+                </p>
+<hr/>
+<h3 data-i18n="parentsPickupTitle">
+                    Recogida de invitados
+                </h3>
+<p data-i18n="parentsPickupText">
+                    El horario y las instrucciones de
+                    recogida se confirmarán antes
+                    del evento.
+                </p>
+<hr/>
+<h3 data-i18n="parentsContactTitle">
+                    Contacto
+                </h3>
+<p data-i18n="parentsContactText">
+                    La información de contacto de los
+                    responsables se proporcionará
+                    antes del evento.
+                </p>
+</div>
+</section><section class="section section-alt animate-on-scroll" id="rsvp">
+<div aria-hidden="true" class="section-icon">✓</div>
+<h2 data-i18n="rsvpTitle">
+                Confirma tu asistencia
+            </h2>
+<p data-i18n="rsvpIntro">
+                Tu presencia hará que este día
+                sea aún más especial.
+            </p>
+<p class="muted" data-i18n="rsvpDeadline">
+                Fecha límite por confirmar
+            </p>
+<form class="rsvp-form" id="rsvp-form">
+<div class="form-group">
+<label class="form-label" data-i18n="rsvpAttendance" for="attendance">
+                        ¿Podrás acompañarme?
+                    </label>
+<select class="form-control" id="attendance" required="">
+<option data-i18n="rsvpSelect" value="">
+                            Selecciona una opción
+                        </option>
+<option data-i18n="rsvpYes" value="yes">
+                            Sí, asistiré
+                        </option>
+<option data-i18n="rsvpNo" value="no">
+                            No podré asistir
+                        </option>
+</select>
+</div>
+<div class="form-group">
+<label class="form-label" data-i18n="rsvpGuests" for="guest-count">
+                        Número de asistentes
+                    </label>
+<select class="form-control" id="guest-count">
+<option value="0">0</option>
+<option value="1">1</option>
+</select>
+<span class="form-help">
+<span data-i18n="rsvpAuthorized">
+                            Pases autorizados
+                        </span>: 1
+
+                    </span>
+</div>
+<button class="primary-button full-width" data-i18n="rsvpSubmit" type="submit">
+                    Enviar confirmación
+                </button>
+<p class="muted" data-i18n="rsvpDemo">
+                    Formulario de demostración.
+                    No se guardarán datos.
+                </p>
+<p class="form-status" hidden="" id="rsvp-status" role="status">
+</p>
+</form>
+</section><section class="section animate-on-scroll" id="messages">
+<div aria-hidden="true" class="section-icon">♡</div>
+<h2 data-i18n="messageTitle">
+                Un mensaje para mí
+            </h2>
+<p data-i18n="messageIntro">
+                Me encantaría recibir tus buenos deseos.
+            </p>
+<form class="rsvp-form" id="message-form">
+<div class="form-group">
+<label class="form-label" data-i18n="messageLabel" for="guest-message">
+                        Mensaje para la quinceañera
+                    </label>
+<textarea class="form-control" data-i18n-placeholder="messagePlaceholder" id="guest-message" maxlength="500" placeholder="Escribe aquí tu mensaje..." required="" rows="5"></textarea>
+</div>
+<button class="primary-button full-width" data-i18n="messageSubmit" type="submit">
+                    Enviar mensaje
+                </button>
+<p class="muted" data-i18n="messagePending">
+                    El envío de mensajes estará
+                    disponible próximamente.
+                </p>
+<p class="form-status" hidden="" id="message-status" role="status">
+</p>
+</form>
+</section><section class="section section-alt animate-on-scroll" id="digital-pass">
+<div aria-hidden="true" class="section-icon">▦</div>
+<h2 data-i18n="digitalPassTitle">
+                Pase digital
+            </h2>
+<p data-i18n="digitalPassIntro">
+                Tu pase personal de acceso al evento.
+            </p>
+<div class="digital-pass">
+<div class="pass-title">
+                    XV 2027
+                </div>
+<p class="eyebrow" data-i18n="digitalPassGuest">
+                    Invitado
+                </p>
+<h3 data-i18n="guestName">
+                    Invitado de prueba
+                </h3>
+<p data-i18n="guestPass">
+                    1 pase reservado
+                </p>
+<div class="qr-container">
+<div class="qr-placeholder" id="digital-pass-qr">
+<span data-i18n="qrPlaceholder">
+            Código QR pendiente
+        </span>
+</div>
+</div>
+<p class="muted" id="digital-pass-status">
+    Pendiente de confirmación
+</p>
+</div>
+<p class="muted" id="digital-pass-help">
+    Tu código QR estará disponible
+    después de confirmar tu asistencia.
+</p>
+</section></div></div>
+<!-- 08. PHOTO GALLERY -->
+
+<!-- 09. INFORMATION FOR PARENTS -->
+
+<!-- 10. RSVP -->
+
+<!-- 11. GUEST MESSAGES -->
+
+<!-- 12. DIGITAL ACCESS PASS -->
+
+<!-- 13. CLOSING -->
+<section class="section animate-on-scroll orchid-hero" id="closing"><div aria-hidden="true" class="orchid-wash" data-speed=".22"></div><div aria-hidden="true" class="orchid-frame" data-speed=".12"></div><div aria-hidden="true" class="orchid-floral top" data-speed=".48"></div><div aria-hidden="true" class="orchid-floral bottom" data-speed=".27"></div><div aria-hidden="true" class="orchid-petals"></div>
+<div aria-hidden="true" class="ornament">✧</div>
+<div class="xv">XV</div>
+<h2 data-i18n="closingMessage">
+                ¡Te esperamos!
+            </h2>
+<p data-i18n="thankYou">
+                Gracias por formar parte de
+                este momento tan especial.
+            </p>
+<p class="year">2027</p>
+</section>
+<!-- FOOTER -->
+<section class="section orchid-lab"><h2 data-visual-en="Photo lab" data-visual-es="Laboratorio de fotografías">Laboratorio de fotografías</h2><p data-visual-en="Local test images; never uploaded." data-visual-es="Imágenes locales de prueba; no se publican.">Imágenes locales de prueba; no se publican.</p><label><span data-visual-en="Photo 1" data-visual-es="Foto 1">Foto 1</span> <input accept="image/*" data-photo="0" type="file"/></label><label><span data-visual-en="Photo 2" data-visual-es="Foto 2">Foto 2</span> <input accept="image/*" data-photo="1" type="file"/></label><button data-visual-en="Reset" data-visual-es="Restaurar" id="orchid-reset" type="button">Restaurar</button><button aria-pressed="true" id="orchid-toggle" type="button">Parallax: ON</button><p id="orchid-status" role="status"></p></section><footer class="footer">
+<p>XV · 2027</p>
+<p data-i18n="developmentStatus">
+                Invitación digital en desarrollo
+            </p>
+<p>Version 0.10.1 · Preview</p>
+</footer>
+</main>
+<noscript>
+        Para abrir la invitación, habilita JavaScript.
+        Please enable JavaScript to open the invitation.
+    </noscript>
+</body>
+</html>
